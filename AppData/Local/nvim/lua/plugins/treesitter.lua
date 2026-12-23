@@ -1,21 +1,18 @@
 -- Cannot be lazy loaded
 return {
   "nvim-treesitter/nvim-treesitter",
-  tag = "v0.10.0",
+  commit = "bd2f04e914c14758628908b07439165861055615",
   lazy = false,
   config = function()
-    local ts_configs = require("nvim-treesitter.configs")
-    ts_configs.setup({
-      auto_install = false,
-      ensure_installed = {
-        "lua",
-        "markdown",
-        "markdown_inline",
-        "python",
-        "rust",
-      },
-      highlight = { enable = true },
-      sync_install = true,
+    local ts = require("nvim-treesitter")
+    ts.install({
+      "lua",
+      "markdown",
+      "markdown_inline",
+      "python",
+      "rust",
+    }, {
+      max_jobs = 1,
     })
   end,
   build = ":TSUpdate",

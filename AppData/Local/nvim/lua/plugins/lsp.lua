@@ -6,6 +6,14 @@ local function has_words_before()
   return col ~= 0 and vim.api.nvim_buf_get_text(0, line - 1, 0, line - 1, col, {})[1]:match("^%s*$") == nil
 end
 
+vim.filetype.add({
+  extension = {
+    axaml = "xml",
+  },
+})
+
+vim.keymap.set("n", "<leader>gd", vim.diagnostic.open_float, { desc = "Show diagnostic" })
+
 return {
   {
     "seblyng/roslyn.nvim",
@@ -32,7 +40,6 @@ return {
         "github:mason-org/mason-registry",
       },
     },
-    config = true,
   },
   {
     "neovim/nvim-lspconfig",
@@ -72,7 +79,6 @@ return {
       },
       automatic_installation = true,
     },
-    config = true,
   },
   {
     "stevearc/conform.nvim",
@@ -179,6 +185,7 @@ return {
           },
         },
       },
+      cmdline = { enabled = false },
       keymap = {
         preset = "none",
         ["<Up>"] = { "select_prev", "fallback" },
